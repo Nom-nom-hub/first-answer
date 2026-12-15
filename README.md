@@ -8,4 +8,4 @@ It shows the landing page and three generated one-page reports:
 - The Haney Law Firm, Austin
 - Beaumont Village Dentistry, Portland
 
-The site is built from the report files in the application project and deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml`.
+The site is a static copy built from the First Answer app and its generated sample report files.
