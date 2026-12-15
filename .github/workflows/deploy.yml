@@ -1,0 +1,38 @@
+name: Deploy First Answer sample site
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the generated static site
+        run: |
+          mkdir -p _site
+          curl -fsSL "https://bctqe-147-135-30-103.run.pinggy-free.link/first-answer-site.tar.gz" -o /tmp/site.tar.gz
+          echo "c2164b16fd9a16324703b578594f4ebad93e87d1078b8cf60c086642d304d059  /tmp/site.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/site.tar.gz -C _site
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
